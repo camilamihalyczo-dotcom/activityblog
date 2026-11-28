@@ -5,11 +5,28 @@ import NameField from './NameField.jsx'
 import { recordSubmission, useStudentName } from '../lib/submissions.js'
 import { canSpeak, speak, stopSpeaking } from '../lib/speech.js'
 import { withCode } from '../lib/exerciseCode.js'
+import { expandNumbers } from '../lib/numberWords.js'
 import { MAX_SECONDS, canRecord, uploadRecording, useRecorder } from '../lib/voiceRecording.js'
 
 function normalizeWord(value) {
   // También las comillas/apóstrofos "curvos" (’ “ ”), así "let’s" coincide con "let's".
   return value.toLowerCase().replace(/[.,/#!$%^&*;:{}=[\]"'’‘“”…()_`~?-]/g, '')
+}
+
+// Una palabra (de la oración o una palabra clave) cuenta como dicha si está
+// tal cual, o si es compuesta con guion ("eighty-three", "one-page") y se
+// dijeron todas sus partes.
+function wordParts(raw) {
+  return String(raw || '')
+    .split(/[-\s]+/)
+    .map(normalizeWord)
+    .filter(Boolean)
+}
+function isWordSpoken(raw, spokenSet) {
+  const whole = normalizeWord(raw)
+  if (whole && spokenSet.has(whole)) return true
+  const parts = wordParts(raw)
+  return parts.length > 1 && parts.every((p) => spokenSet.has(p))
 }
 
 function getSpeechRecognition() {
@@ -76,9 +93,12 @@ export default function VoiceLabExercise({
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState('')
 
-  const keywords = useMemo(() => (challenge.keywords || []).map(normalizeWord), [challenge.keywords])
+  // Se guardan tal como están escritas (para mostrarlas); la comparación usa
+  // normalizeWord + las partes si tienen guion.
+  const keywords = useMemo(() => (challenge.keywords || []).map((k) => String(k).trim()).filter(Boolean), [challenge.keywords])
+  const keywordKeys = useMemo(() => new Set(keywords.flatMap((k) => [normalizeWord(k), ...wordParts(k)])), [keywords])
   const spokenSet = new Set(recognizedWords)
-  const spokenKeywords = keywords.filter((keyword) => spokenSet.has(keyword))
+  const spokenKeywords = keywords.filter((keyword) => isWordSpoken(keyword, spokenSet))
   const allKeywordsSpoken = keywords.length > 0 && spokenKeywords.length === keywords.length
 
   const micSupported = Boolean(getSpeechRecognition())
@@ -102,7 +122,9 @@ export default function VoiceLabExercise({
       text = text.trim()
       if (!text) return
       setTranscript(text)
-      setRecognizedWords(text.split(/\s+/).map(normalizeWord).filter(Boolean))
+      // Los números que el navegador escribe con cifras ("412.50", "8th")
+      // se pasan a palabras para compararlos con las palabras clave.
+      setRecognizedWords(expandNumbers(text).map(normalizeWord).filter(Boolean))
       setErrorMessage('')
     }
     recognition.onerror = (event) => {
@@ -240,9 +262,8 @@ export default function VoiceLabExercise({
         <div className={`${kids ? 'bg-kidsCream' : 'bg-paper'} rounded-xl border-2 ${c.border} p-5 mb-5`}>
           <div className="flex flex-wrap gap-1.5 text-lg font-medium leading-relaxed">
             {challenge.sentence.split(/\s+/).map((rawWord, index) => {
-              const word = normalizeWord(rawWord)
-              const isSpoken = spokenSet.has(word)
-              const isCritical = keywords.includes(word)
+              const isSpoken = isWordSpoken(rawWord, spokenSet)
+              const isCritical = keywordKeys.has(normalizeWord(rawWord))
               return (
                 <span
                   key={`${rawWord}-${index}`}
@@ -345,8 +366,8 @@ export default function VoiceLabExercise({
           <>
             <div className={`${kids ? 'font-playful text-kidsInk' : 'text-ink'} flex flex-wrap items-center justify-center gap-2 mt-4 text-sm`}>
               {keywords.map((keyword) => (
-                <span key={keyword} className={`rounded-full border px-3 py-1 ${spokenSet.has(keyword) ? 'border-olive bg-olive/10' : 'border-ink/15'}`}>
-                  {spokenSet.has(keyword) ? <CheckCircle2 size={14} className="inline mr-1 text-olive" /> : <XCircle size={14} className="inline mr-1 opacity-40" />}
+                <span key={keyword} className={`rounded-full border px-3 py-1 ${isWordSpoken(keyword, spokenSet) ? 'border-olive bg-olive/10' : 'border-ink/15'}`}>
+                  {isWordSpoken(keyword, spokenSet) ? <CheckCircle2 size={14} className="inline mr-1 text-olive" /> : <XCircle size={14} className="inline mr-1 opacity-40" />}
                   {keyword}
                 </span>
               ))}

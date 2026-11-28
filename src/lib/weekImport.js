@@ -236,16 +236,18 @@ const converters = {
       const sentence = str(v.sentence)
       const keywords = arr(v.keywords).map(str).filter(Boolean)
       if (!sentence) ctx.err(`Voice Lab ${i + 1}: falta la oración.`)
-      const words = new Set(sentence.toLowerCase().split(/\s+/).map((w) => w.replace(/[.,/#!$%^&*;:{}=[\]"'’‘“”…()_`~?-]/g, '')))
+      const words = new Set(
+        sentence
+          .toLowerCase()
+          .split(/[\s-]+/) // "eighty-three" cuenta como "eighty" y "three"
+          .concat(sentence.toLowerCase().split(/\s+/))
+          .map((w) => w.replace(/[.,/#!$%^&*;:{}=[\]"'’‘“”…()_`~?-]/g, ''))
+      )
       for (const k of keywords) {
         if (!words.has(k.toLowerCase().replace(/[.,/#!$%^&*;:{}=[\]"'’‘“”…()_`~?-]/g, '')))
           ctx.err(`Voice Lab ${i + 1}: la palabra clave "${k}" no está en la oración.`)
       }
       if (!keywords.length) ctx.warn(`Voice Lab ${i + 1}: no tiene palabras clave (no se va a poder completar).`)
-      for (const k of keywords) {
-        if (/-/.test(k) || /^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred)\b/i.test(k) && /-/.test(k))
-          ctx.warn(`Voice Lab ${i + 1}: "${k}" tiene guion; el reconocimiento de voz suele escribirlo separado o como número, así que puede no marcarse nunca.`)
-      }
       return { id: genId(), title: str(v.title) || `${ctx.title} — Voice Lab${arr(block).length > 1 ? ` ${i + 1}` : ''}`, sentence, keywords, phoneticTip: str(v.tip ?? v.phoneticTip) }
     })
   },
