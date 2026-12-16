@@ -3,7 +3,18 @@ import { Link } from 'react-router-dom'
 import { AlertTriangle, CheckCircle2, Download, FileJson, Upload, XCircle } from 'lucide-react'
 import { fetchTracks } from '../../lib/tracks.js'
 import { fetchGroups } from '../../lib/groups.js'
-import { KIDS_CLASS_TEMPLATE, WEEK_TEMPLATE, buildWeekPlan, importWeek, inspectExisting, parseWeek } from '../../lib/weekImport.js'
+import {
+  KIDS_CLASS_TEMPLATE,
+  WEEK_TEMPLATE,
+  buildMultiPlan,
+  buildWeekPlan,
+  importMany,
+  importWeek,
+  inspectExisting,
+  inspectMany,
+  isMultiClass,
+  parseWeek,
+} from '../../lib/weekImport.js'
 import { clearCache } from '../../lib/cache.js'
 
 // Importar una semana completa de un curso desde un JSON (ver
@@ -72,6 +83,21 @@ export default function AdminImportWeekPage() {
       return
     }
     setParseError('')
+    // Varias clases en un archivo ("classes": [...]).
+    if (isMultiClass(parsed.data)) {
+      const r = { ...buildMultiPlan(parsed.data, { tracks, groups }), multi: true }
+      setResult(r)
+      if (!r.errors.length) {
+        try {
+          const ex = await inspectMany(r.plans)
+          setExisting(ex)
+          setMode(ex.hasContent ? '' : 'replace')
+        } catch {
+          setExisting({ temario: null, perClass: [], hasContent: false, failed: true })
+        }
+      }
+      return
+    }
     const r = buildWeekPlan(parsed.data, { tracks, groups })
     setResult(r)
     if (!r.errors.length) {
@@ -97,7 +123,7 @@ export default function AdminImportWeekPage() {
     setImporting(true)
     setImportError('')
     try {
-      const res = await importWeek(result.plan, mode)
+      const res = result.multi ? await importMany(result.plans, mode) : await importWeek(result.plan, mode)
       setDone(res)
       // Para que la próxima vista previa vea los temas recién activados.
       fetchGroups().then(setGroups).catch(() => {})
@@ -133,6 +159,8 @@ export default function AdminImportWeekPage() {
           <strong>Adultos:</strong> un archivo por semana (con <code>course</code>, <code>level</code> y <code>week</code>) se carga en el
           temario de esa semana. <strong>English Kids Club:</strong> un archivo por unidad (con <code>group</code> y <code>unit</code>) se
           suma a las actividades del grupo. En los dos casos cada ejercicio lleva su código de clase para lxs alumnxs.
+          {' '}Para subir <strong>varias clases en un solo archivo</strong>, usá <code>"classes": [...]</code> (con <code>temario</code> o{' '}
+          <code>group</code>).
         </p>
       </div>
 
@@ -185,7 +213,26 @@ export default function AdminImportWeekPage() {
         {parseError && <p className="text-stamp text-sm mt-3">{parseError}</p>}
       </section>
 
-      {result && (
+      {result?.multi && (
+        <MultiPreview
+          result={result}
+          existing={existing}
+          mode={mode}
+          setMode={setMode}
+          importing={importing}
+          done={done}
+          importError={importError}
+          onImport={doImport}
+          onReset={() => {
+            setText('')
+            setFileName('')
+            setResult(null)
+            setDone(null)
+          }}
+        />
+      )}
+
+      {result && !result.multi && (
         <section className={box} data-testid="import-preview">
           <p className={mono}>Vista previa</p>
           <h2 className="font-display text-2xl font-semibold text-ink mt-1">
@@ -375,5 +422,158 @@ export default function AdminImportWeekPage() {
         </section>
       )}
     </div>
+  )
+}
+
+// Vista previa cuando el archivo trae varias clases ("classes": [...]).
+function MultiPreview({ result, existing, mode, setMode, importing, done, importError, onImport, onReset }) {
+  const { plans } = result
+  const first = plans[0] || {}
+  const kids = first.scope === 'infancias'
+  const word = kids ? 'Unidad' : 'Clase'
+  const words = kids ? 'unidades' : 'clases'
+  const canImport = !result.errors.length && existing && !existing.missingTemario && mode && !importing && !done
+  const loaded = (existing?.perClass || [])
+    .map((ex, i) => (ex.hasContent ? plans[i].classNum : null))
+    .filter((n) => n != null)
+
+  return (
+    <section className={box} data-testid="import-preview">
+      <p className={mono}>Vista previa</p>
+      <h2 className="font-display text-2xl font-semibold text-ink mt-1">
+        {plural(plans.length, kids ? 'unidad' : 'clase', words)} en un archivo
+      </h2>
+      <p className="text-ink/70 text-sm mt-1">
+        {kids ? (
+          <>English Kids Club · Grupo {first.groupName} · se suman a las actividades del grupo</>
+        ) : (
+          <>
+            {first.trackName} · Nivel {first.levelName} · se suman al temario “{existing?.temario?.name || first.temarioSlug}”
+          </>
+        )}
+      </p>
+      {existing?.missingTemario && (
+        <p className="text-stamp text-sm mt-2">
+          El temario “{first.temarioSlug}” no existe en {first.trackName}. Temarios que hay: {existing.available.join(', ') || '(ninguno)'}.
+        </p>
+      )}
+
+      {result.errors.length > 0 && (
+        <div className="mt-4 rounded-xl border-2 border-stamp/30 bg-stamp/5 p-4">
+          <p className="flex items-center gap-2 font-semibold text-stamp">
+            <XCircle size={18} /> {result.errors.length} error{result.errors.length === 1 ? '' : 'es'} — corregilos en el JSON y volvé a revisar
+          </p>
+          <ul className="mt-2 list-disc pl-5 text-sm text-ink/80 flex flex-col gap-1">
+            {result.errors.map((e, i) => <li key={i}>{e}</li>)}
+          </ul>
+        </div>
+      )}
+      {result.warnings.length > 0 && (
+        <div className="mt-4 rounded-xl border-2 border-gold/40 bg-gold/10 p-4">
+          <p className="flex items-center gap-2 font-semibold text-ink">
+            <AlertTriangle size={18} /> Avisos (no impiden importar)
+          </p>
+          <ul className="mt-2 list-disc pl-5 text-sm text-ink/80 flex flex-col gap-1">
+            {result.warnings.map((w, i) => <li key={i}>{w}</li>)}
+          </ul>
+        </div>
+      )}
+
+      <ul className="mt-5 divide-y-2 divide-dashed divide-ink/10 border-y-2 border-dashed border-ink/10">
+        {plans.map((plan, pi) => (
+          <li key={pi} className="py-3">
+            <p className="font-semibold text-ink">
+              {word} {Number.isInteger(plan.classNum) ? plan.classNum : '?'} · {plan.title || '(sin título)'}
+              {existing?.perClass?.[pi]?.hasContent && (
+                <span className="text-[11px] font-mono uppercase text-stamp ml-3">{kids ? 'esta unidad ya está' : 'esta clase ya está'}</span>
+              )}
+            </p>
+            <ul className="mt-1 flex flex-col gap-1">
+              {plan.activities.map((a) => (
+                <li key={a.key} className="flex flex-wrap items-baseline gap-x-3 text-sm">
+                  <span className="font-mono text-xs text-brand w-28 shrink-0">
+                    {a.key === 'flashcards' || a.items.length === 1 ? a.items[0].code : `${a.items[0].code.replace(/[a-z]$/, '')}a–${String.fromCharCode(96 + a.items.length)}`}
+                  </span>
+                  <span className="text-ink">{a.label}</span>
+                  <span className="text-ink/60">{itemSummary(a)}</span>
+                </li>
+              ))}
+              {plan.glossary.length > 0 && <li className="text-sm text-ink/60 pl-[7.75rem]">Glosario: {plan.glossary.length} palabras</li>}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      {!result.errors.length && !existing && <p className="text-ink/60 text-sm mt-4">Revisando qué hay cargado…</p>}
+
+      {!result.errors.length && existing?.hasContent && !done && (
+        <fieldset className="mt-5 rounded-xl border-2 border-ink/15 p-4">
+          <legend className="px-2 font-semibold text-ink">
+            {loaded.length === 1 ? `La ${word.toLowerCase()} ${loaded[0]} ya está cargada.` : `Las ${words} ${loaded.join(', ')} ya están cargadas.`} ¿Qué hago?
+          </legend>
+          <label className="flex items-start gap-2 text-sm py-1">
+            <input type="radio" name="mode" checked={mode === 'replace'} onChange={() => setMode('replace')} className="mt-1" />
+            <span>
+              <strong>Reemplazar</strong> — en cada {word.toLowerCase()}, las actividades que trae el archivo pisan las de ese mismo tipo (ej. las
+              flashcards de la {word.toLowerCase()} 19). Lo demás de esa {word.toLowerCase()} y las otras {words} no se tocan.
+            </span>
+          </label>
+          <label className="flex items-start gap-2 text-sm py-1">
+            <input type="radio" name="mode" checked={mode === 'append'} onChange={() => setMode('append')} className="mt-1" />
+            <span>
+              <strong>Sumar</strong> — se agrega igual; si ya había de ese tipo, quedan las dos versiones.
+            </span>
+          </label>
+        </fieldset>
+      )}
+      {existing?.failed && <p className="text-stamp text-sm mt-3">No pude revisar qué había cargado; si importás, se reemplaza.</p>}
+
+      {!done && (
+        <button
+          type="button"
+          onClick={onImport}
+          disabled={!canImport}
+          className="mt-5 w-full sm:w-auto bg-ink text-cream font-semibold px-6 py-3 rounded-lg hover:bg-brand transition-colors disabled:opacity-40"
+        >
+          {importing
+            ? 'Importando…'
+            : result.errors.length
+              ? 'Corregí los errores para importar'
+              : existing?.hasContent && !mode
+                ? 'Elegí reemplazar o sumar'
+                : `Importar ${plural(plans.length, kids ? 'unidad' : 'clase', words)}`}
+        </button>
+      )}
+      {importError && <p className="text-stamp text-sm mt-3">{importError} (las {words} anteriores a la que falló ya quedaron cargadas).</p>}
+
+      {done && (
+        <div className="mt-5 rounded-xl border-2 border-olive/30 bg-olive/10 p-4" role="status">
+          <p className="flex items-center gap-2 font-semibold text-olive">
+            <CheckCircle2 size={18} /> ¡{plural(done.length, kids ? 'unidad importada' : 'clase importada', kids ? 'unidades importadas' : 'clases importadas')}!
+          </p>
+          <ul className="mt-2 text-sm text-ink/80 list-disc pl-5">
+            {done.map((d) => (
+              <li key={d.classNum}>
+                {word} {d.classNum}: {d.written.map((w) => `${w.label} (${w.count})`).join(' · ')}
+                {d.glossaryAdded ? ` · glosario +${d.glossaryAdded}` : ''}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-4 mt-3 text-sm">
+            <a
+              href={kids ? `/infancias/${first.groupSlug}` : `/adultos/${first.level}/${first.course}/${first.temarioSlug}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-brand hover:underline font-medium"
+            >
+              {kids ? 'Ver el grupo como alumnx →' : 'Ver el temario como alumnx →'}
+            </a>
+            <button type="button" onClick={onReset} className="text-brand hover:underline">
+              Importar otro archivo
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
   )
 }

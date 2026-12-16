@@ -25,6 +25,13 @@
 //
 // listening y readingWriting aceptan también un array (varios por semana).
 //
+// VARIAS CLASES EN UN ARCHIVO: en vez de "class" + actividades, un array
+// "classes" con lo de cada clase; lo de afuera (course, level, temario o
+// group) vale para todas:
+//   { "course": "business-english", "level": "a1-a2", "temario": "professional-communication",
+//     "classes": [ { "class": 11, "title": "...", "flashcards": [...] }, { "class": 13, ... } ] }
+// Solo con "temario" (Adultos) o "group" (Kids), porque se suma por clase.
+//
 // English Kids Club: mismo formato, pero en vez de course/level/week va
 //   "group": "aventureros"   ← slug del grupo
 //   "unit": 4                ← número de unidad (también vale "class")
@@ -602,4 +609,61 @@ export const KIDS_CLASS_TEMPLATE = {
   readingWriting: { text: 'Tom has got a dog. His dog is big and brown.', questions: [{ q: 'Is the dog big?', options: ['Yes', 'No'], answer: 0 }], writingPrompt: 'Contá cómo es tu mascota (o la que te gustaría tener).' },
   pronunciation: [{ a: 'cat', b: 'cut', context: 'The cat can cut the paper.' }],
   voiceLab: [{ sentence: 'I have got a big dog.', keywords: ['big', 'dog'], tip: '"Dog" suena /dɒɡ/, con o corta.' }],
+}
+
+
+// ─── Varias clases en un mismo archivo ("classes": [...]) ─────────────
+export const isMultiClass = (data) => Array.isArray(data?.classes)
+
+// Arma un plan por clase (cada una = header de afuera + lo de la clase).
+// Devuelve { errors, warnings, plans }; los mensajes llevan "Clase N:".
+export function buildMultiPlan(data, opts) {
+  const { classes, ...header } = data
+  const errors = []
+  const warnings = []
+  const kids = header.group != null && header.group !== ''
+  if (!kids && !str(header.temario))
+    errors.push('Para cargar varias clases en un archivo hace falta "temario" (el bloque donde van) o "group" si es English Kids Club.')
+  if (!classes.length) errors.push('"classes" está vacío.')
+  const word = kids ? 'Unidad' : 'Clase'
+  const seen = new Set()
+  const plans = []
+  classes.forEach((entry, i) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`classes[${i + 1}]: tiene que ser un objeto { "class": N, ... }.`)
+      return
+    }
+    const r = buildWeekPlan({ ...header, ...entry }, opts)
+    const n = r.plan.classNum
+    const tag = Number.isInteger(n) ? `${word} ${n}` : `classes[${i + 1}]`
+    if (Number.isInteger(n)) {
+      if (seen.has(n)) errors.push(`${tag}: está repetida en el archivo (juntá todo lo de esa clase en un solo bloque).`)
+      seen.add(n)
+    }
+    errors.push(...r.errors.map((e) => `${tag}: ${e}`))
+    warnings.push(...r.warnings.map((w) => `${tag}: ${w}`))
+    plans.push(r.plan)
+  })
+  return { errors, warnings, plans }
+}
+
+// Qué clases ya están cargadas (para preguntar si se pisa o se suma).
+export async function inspectMany(plans) {
+  const perClass = []
+  for (const plan of plans) perClass.push(await inspectExisting(plan))
+  const missing = perClass.find((ex) => ex.missingTemario)
+  return {
+    perClass,
+    temario: perClass.find((ex) => ex.temario)?.temario || null,
+    hasContent: perClass.some((ex) => ex.hasContent),
+    missingTemario: Boolean(missing),
+    available: missing?.available || [],
+  }
+}
+
+// Importa las clases de a una, en orden. Devuelve un resultado por clase.
+export async function importMany(plans, mode = 'replace') {
+  const results = []
+  for (const plan of plans) results.push({ classNum: plan.classNum, ...(await importWeek(plan, mode)) })
+  return results
 }
