@@ -1,0 +1,117 @@
+{
+  "course": "business-english",
+  "level": "a1-a2",
+  "temario": "professional-communication",
+  "class": 25,
+  "title": "Rules & Review — Exam Ready",
+  "flashcards": [
+    {
+      "front": "Tengo que mandar la factura",
+      "back": "I have to send the invoice."
+    },
+    {
+      "front": "Ella tiene que firmar el contrato",
+      "back": "She has to sign the contract."
+    },
+    {
+      "front": "Es obligatorio usar casco en el puerto",
+      "back": "You must wear a helmet at the port."
+    },
+    {
+      "front": "No hace falta pagar ahora",
+      "back": "You don't have to pay now."
+    },
+    {
+      "front": "Está prohibido sacar fotos de los camiones",
+      "back": "You mustn't take photos of the trucks."
+    },
+    {
+      "front": "¿Tengo que mandar los documentos hoy?",
+      "back": "Do I have to send the documents today?"
+    },
+    {
+      "front": "Tuve que llamar a mi jefa",
+      "back": "I had to call my manager."
+    },
+    {
+      "front": "No tuvimos que esperar",
+      "back": "We didn't have to wait."
+    },
+    {
+      "front": "¿don't have to o mustn't? \"no hace falta\"",
+      "back": "don't have to"
+    },
+    {
+      "front": "¿Cómo suena have to / has to / had to?",
+      "back": "[HAF-tu] · [HAS-tu] · [HAT-tu]"
+    },
+    {
+      "front": "❌ You must to wear…",
+      "back": "✅ You must wear… (sin to)"
+    },
+    {
+      "front": "Tiempo: hábito (todos los lunes cargamos dos barcos)",
+      "back": "Present simple: We load two ships every Monday."
+    },
+    {
+      "front": "Tiempo: ahora (el barco está esperando)",
+      "back": "Present continuous: The ship is waiting."
+    },
+    {
+      "front": "Tiempo: de fondo (estaba revisando cuando llamó)",
+      "back": "Past continuous: I was checking the trucks when he called."
+    },
+    {
+      "front": "Tiempo: plan (el mes que viene voy a visitar Houston)",
+      "back": "Going to: I'm going to visit Houston."
+    },
+    {
+      "front": "Tiempo: promesa (te llamo mañana)",
+      "back": "Will: I'll call you tomorrow."
+    },
+    {
+      "front": "Fórmula para el Speaking del examen",
+      "back": "Answer + Why + Example"
+    },
+    {
+      "front": "Si no entendés la pregunta del examen",
+      "back": "Sorry, could you repeat the question, please?"
+    },
+    {
+      "front": "botas · casco",
+      "back": "boots · a helmet"
+    },
+    {
+      "front": "gritar · con calma",
+      "back": "to shout · calmly"
+    },
+    {
+      "front": "mensaje de voz · deletrear",
+      "back": "a voicemail · to spell"
+    },
+    {
+      "front": "permiso de importación",
+      "back": "an import permit"
+    },
+    {
+      "front": "basura · toallas · mascotas",
+      "back": "the trash · towels · pets"
+    },
+    {
+      "front": "probar / intentar (pasado)",
+      "back": "to try → tried"
+    },
+    {
+      "front": "una reunión familiar",
+      "back": "a family gathering"
+    },
+    {
+      "front": "traer (pasado)",
+      "back": "to bring → brought"
+    },
+    {
+      "front": "un barrio",
+      "back": "a neighborhood [NEI-ber-jud]"
+    }
+  ]
+}

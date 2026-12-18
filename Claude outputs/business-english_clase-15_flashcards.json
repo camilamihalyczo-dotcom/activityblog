@@ -1,0 +1,81 @@
+{
+  "course": "business-english",
+  "level": "a1-a2",
+  "temario": "professional-communication",
+  "class": 15,
+  "title": "Present Perfect Continuous",
+  "flashcards": [
+    {
+      "front": "Traduce al inglés: \"Vengo coordinando envíos desde 2022.\"",
+      "back": "I’ve been coordinating shipments since 2022."
+    },
+    {
+      "front": "¿Cómo se forma el present perfect continuous?",
+      "back": "have / has + been + verbo con -ING"
+    },
+    {
+      "front": "Completá: She ___ (work) here for two years.",
+      "back": "has been working"
+    },
+    {
+      "front": "Completá: How long ___ you ___ (wait)?",
+      "back": "have · been waiting"
+    },
+    {
+      "front": "Completá: We ___ (have) delays lately.",
+      "back": "’ve been having"
+    },
+    {
+      "front": "Completá con since o for: I’ve been working there ___ four years.",
+      "back": "for"
+    },
+    {
+      "front": "Completá con since o for: I’ve been working there ___ 2022.",
+      "back": "since"
+    },
+    {
+      "front": "¿Qué significa \"lately\"?",
+      "back": "Últimamente"
+    },
+    {
+      "front": "¿Qué significa \"What have you been up to?\"",
+      "back": "¿En qué andás?"
+    },
+    {
+      "front": "Respondé: \"How have you been?\"",
+      "back": "Pretty good, thanks! A bit busy. How about you?"
+    },
+    {
+      "front": "¿PP o PPC? \"I ___ (send) 20 emails this morning.\"",
+      "back": "I’ve sent (cantidad → present perfect)"
+    },
+    {
+      "front": "¿PP o PPC? \"I ___ (send) emails all morning.\"",
+      "back": "I’ve been sending (proceso → continuous)"
+    },
+    {
+      "front": "Corregí: \"I’ve been knowing Mark since 2023.\"",
+      "back": "I’ve known Mark since 2023. (know = estado)"
+    },
+    {
+      "front": "Corregí: \"I am working here since 2022.\"",
+      "back": "I’ve been working here since 2022."
+    },
+    {
+      "front": "Traduce al inglés: \"Los clientes vienen pidiendo reportes semanales.\"",
+      "back": "Clients have been asking for weekly reports."
+    },
+    {
+      "front": "Traduce al inglés: \"En los últimos 3 meses…\"",
+      "back": "Over the last three months, …"
+    },
+    {
+      "front": "Traduce al inglés: \"Gracias por recibirme.\"",
+      "back": "Thank you for having me."
+    },
+    {
+      "front": "¿Cómo se pronuncia \"been\"?",
+      "back": "[bin], corto"
+    }
+  ]
+}

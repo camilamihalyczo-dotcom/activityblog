@@ -1,0 +1,93 @@
+{
+  "course": "business-english",
+  "level": "a1-a2",
+  "temario": "professional-communication",
+  "class": 17,
+  "title": "Negotiating — First Conditional",
+  "flashcards": [
+    {
+      "front": "Translate: \"Si pagás por adelantado, cargamos tu mercadería primero.\"",
+      "back": "If you pay in advance, we’ll load your cargo first."
+    },
+    {
+      "front": "Corregí: \"If you will sign the contract, we give you a discount.\"",
+      "back": "If you sign the contract, we’ll give you a discount."
+    },
+    {
+      "front": "Completá: \"If the trucks ___ (not arrive), we won’t load the vessel.\"",
+      "back": "don’t arrive"
+    },
+    {
+      "front": "Completá: \"We ___ (not / sign) the contract if the price is too high.\"",
+      "back": "won’t sign"
+    },
+    {
+      "front": "¿Qué significa \"won’t\"?",
+      "back": "will not (no + futuro)"
+    },
+    {
+      "front": "First o second conditional: \"If you delivered by Friday, we would pay.\"",
+      "back": "Second: es hipotético (if + past, would)."
+    },
+    {
+      "front": "First o second conditional: \"If you deliver by Friday, we’ll pay.\"",
+      "back": "First: es real y posible (if + present, will)."
+    },
+    {
+      "front": "Translate: \"Podemos ofrecer un contrato de 6 meses.\"",
+      "back": "We can offer a 6-month contract."
+    },
+    {
+      "front": "Translate: \"¿Y si pagamos el 50% por adelantado?\"",
+      "back": "What if we pay 50% in advance?"
+    },
+    {
+      "front": "Pedido muy amable: \"¿Podrías entregar el 5 de enero?\"",
+      "back": "Would you be able to deliver on January 5th?"
+    },
+    {
+      "front": "¿Qué significa \"That works for us\"?",
+      "back": "Nos sirve."
+    },
+    {
+      "front": "¿Qué significa \"We have a deal\"?",
+      "back": "Trato hecho."
+    },
+    {
+      "front": "Rechazá amable: \"No podemos aceptar un aumento del 15%.\"",
+      "back": "I’m afraid we can’t accept a 15% increase."
+    },
+    {
+      "front": "¿\"I’m afraid…\" significa \"tengo miedo\"?",
+      "back": "No: suaviza un \"no\". = me temo que…"
+    },
+    {
+      "front": "Contraoferta: \"¿Qué tal $11? Podríamos partir la diferencia.\"",
+      "back": "How about $11? We could meet in the middle."
+    },
+    {
+      "front": "Corregí: \"We will make you a discount.\"",
+      "back": "We’ll give you a discount."
+    },
+    {
+      "front": "Corregí: \"The price raised 15%.\"",
+      "back": "The price went up 15%."
+    },
+    {
+      "front": "Identificá el término: pagar antes de recibir el servicio",
+      "back": "in advance"
+    },
+    {
+      "front": "Identificá el término: fecha límite",
+      "back": "a deadline"
+    },
+    {
+      "front": "Cerrá la negociación repitiendo el acuerdo: \"Entonces, para confirmar…\"",
+      "back": "So, just to confirm, …"
+    },
+    {
+      "front": "Los 4 pasos de una negociación",
+      "back": "Open → Needs → Offer → Close"
+    }
+  ]
+}

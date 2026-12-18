@@ -1,0 +1,93 @@
+{
+  "course": "business-english",
+  "level": "a1-a2",
+  "temario": "professional-communication",
+  "class": 19,
+  "title": "Numbers, Sounds & The Bridge",
+  "flashcards": [
+    {
+      "front": "¿Cómo se dice $11.50?",
+      "back": "eleven fifty · eleven dollars and fifty cents"
+    },
+    {
+      "front": "Translate: \"$11 por tonelada\"",
+      "back": "$11 per ton"
+    },
+    {
+      "front": "¿Cómo se dice 2.5%?",
+      "back": "two point five percent"
+    },
+    {
+      "front": "¿Cómo se dice January 8th?",
+      "back": "January eighth"
+    },
+    {
+      "front": "Completá: \"___ May 24th · ___ 1883 · ___ 9 PM\"",
+      "back": "on · in · at"
+    },
+    {
+      "front": "¿Qué significa \"by Friday\"?",
+      "back": "antes del viernes (como límite)"
+    },
+    {
+      "front": "¿Cómo se dice 1883?",
+      "back": "eighteen eighty-three"
+    },
+    {
+      "front": "Corregí: \"five thousands tons\"",
+      "back": "five thousand tons"
+    },
+    {
+      "front": "¿Cómo se escribe 5.000 en inglés?",
+      "back": "5,000"
+    },
+    {
+      "front": "13 vs. 30: ¿dónde va el acento?",
+      "back": "thirTEEN (al final) · THIRty (al principio)"
+    },
+    {
+      "front": "¿Cuántas sílabas tiene \"crossed\"?",
+      "back": "Una: [krost]"
+    },
+    {
+      "front": "¿Cuándo la -ED suma una sílaba?",
+      "back": "Solo después de t o d: started, needed"
+    },
+    {
+      "front": "¿Qué letras no suenan en \"Wednesday\"?",
+      "back": "la d y la segunda e: [UENZ-dei]"
+    },
+    {
+      "front": "¿Qué es una cue card?",
+      "back": "Una tarjeta ayuda-memoria: 4 cajas, palabras clave y números."
+    },
+    {
+      "front": "Las 4 cajas de una cue card de negociación",
+      "back": "Open · Needs · Offer · Close"
+    },
+    {
+      "front": "Translate: \"un puente · una torre\"",
+      "back": "a bridge · a tower"
+    },
+    {
+      "front": "Pasado de \"build\"",
+      "back": "built"
+    },
+    {
+      "front": "Translate: \"hacerse cargo\"",
+      "back": "to take over (took over)"
+    },
+    {
+      "front": "Translate: \"enfermarse\"",
+      "back": "to get sick (got sick)"
+    },
+    {
+      "front": "¿En qué año abrió el puente de Brooklyn?",
+      "back": "1883 (May 24th, 1883)"
+    },
+    {
+      "front": "¿Qué llevaba Emily cuando cruzó el puente?",
+      "back": "A rooster on her lap, as a symbol of victory."
+    }
+  ]
+}

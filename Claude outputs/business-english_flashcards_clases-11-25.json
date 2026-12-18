@@ -1,0 +1,759 @@
+{
+  "course": "business-english",
+  "level": "a1-a2",
+  "temario": "professional-communication",
+  "classes": [
+    {
+      "class": 11,
+      "title": "Job Interview Mastery I — Tell Me About Yourself & STAR",
+      "flashcards": [
+        {
+          "front": "Traduce al inglés: \"Actualmente trabajo como coordinadora de operaciones.\"",
+          "back": "Currently, I work as an Operations Coordinator."
+        },
+        {
+          "front": "Completá: I graduated ___ Marketing.",
+          "back": "in"
+        },
+        {
+          "front": "Completá: I was responsible ___ (get) the documents.",
+          "back": "for getting"
+        },
+        {
+          "front": "¿Qué significa \"background\"?",
+          "back": "Tu formación y experiencia previa."
+        },
+        {
+          "front": "Identificá el término: alguien adecuado para el puesto.",
+          "back": "A great fit"
+        },
+        {
+          "front": "¿Qué significa STAR?",
+          "back": "Situation · Task · Action · Result"
+        },
+        {
+          "front": "Completá la R de STAR: ___, the vessel left on time.",
+          "back": "As a result,"
+        },
+        {
+          "front": "Identificá el término: una pregunta que empieza con \"Tell me about a time when…\".",
+          "back": "A behavioral question"
+        },
+        {
+          "front": "Traduce al inglés: \"Mi mayor logro fue…\"",
+          "back": "My biggest achievement was…"
+        },
+        {
+          "front": "¿Qué significa \"weakness\" en una entrevista?",
+          "back": "Una debilidad (honesta + cómo mejorás)."
+        },
+        {
+          "front": "Identificá el término: la persona que decide si te contratan.",
+          "back": "The hiring manager"
+        },
+        {
+          "front": "Traduce al inglés: \"aviso de trabajo\"",
+          "back": "Job posting"
+        },
+        {
+          "front": "Traduce al inglés: \"Cumplo con los requisitos principales.\"",
+          "back": "I meet the main requirements."
+        },
+        {
+          "front": "Corregí el falso amigo: \"In my actual job…\"",
+          "back": "In my current job…"
+        },
+        {
+          "front": "Traduce al inglés: \"Dejame pensar un buen ejemplo.\"",
+          "back": "Let me think of a good example."
+        },
+        {
+          "front": "¿Qué significa \"I can hear you loud and clear\"?",
+          "back": "Te escucho perfectamente."
+        },
+        {
+          "front": "Traduce al inglés: \"Estoy buscando un puesto donde…\"",
+          "back": "I’m looking for a role where…"
+        }
+      ]
+    },
+    {
+      "class": 13,
+      "title": "Present Perfect & Would — Talking About Your Career",
+      "flashcards": [
+        {
+          "front": "Traduce al inglés: \"Trabajo en exportaciones desde 2022.\"",
+          "back": "I’ve worked in exports since 2022."
+        },
+        {
+          "front": "Completá: I’ve worked there ___ four years.",
+          "back": "for"
+        },
+        {
+          "front": "Completá: I’ve been a coordinator ___ March.",
+          "back": "since"
+        },
+        {
+          "front": "¿Cuándo va since y cuándo for?",
+          "back": "since + momento · for + duración"
+        },
+        {
+          "front": "Traduce al inglés: \"¿Alguna vez dirigiste un equipo?\"",
+          "back": "Have you ever managed a team?"
+        },
+        {
+          "front": "Traduce al inglés: \"Nunca dirigí un equipo, pero capacité a dos compañeros.\"",
+          "back": "I’ve never managed a team, but I’ve trained two colleagues."
+        },
+        {
+          "front": "Corregí: \"I have worked there in 2021.\"",
+          "back": "I worked there in 2021."
+        },
+        {
+          "front": "Completá con el participio: I’ve ___ (deal) with difficult clients.",
+          "back": "dealt"
+        },
+        {
+          "front": "Completá con el participio: She has ___ (send) the documents.",
+          "back": "sent"
+        },
+        {
+          "front": "Hacelo más amable: \"I want to lead a team.\"",
+          "back": "I’d like to lead a team."
+        },
+        {
+          "front": "¿Qué significa \"Would you mind…?\"",
+          "back": "¿Te molestaría…? (siempre + -ING)"
+        },
+        {
+          "front": "Completá: Would you mind ___ (send) me the invoice?",
+          "back": "sending"
+        },
+        {
+          "front": "Traduce al inglés: \"Te agradecería una actualización para el viernes.\"",
+          "back": "I would appreciate an update by Friday."
+        },
+        {
+          "front": "Completá: If a supplier ___ (be) late, I ___ (call) them.",
+          "back": "was · would call"
+        },
+        {
+          "front": "Corregí: \"If I would have more time, I would…\"",
+          "back": "If I had more time, I would…"
+        },
+        {
+          "front": "¿Will o would? \"Don’t worry, I ___ call you tomorrow.\"",
+          "back": "will (promesa)"
+        },
+        {
+          "front": "Traduce al inglés: \"¿Qué harías si un cliente estuviera enojado?\"",
+          "back": "What would you do if a client was angry?"
+        }
+      ]
+    },
+    {
+      "class": 15,
+      "title": "Present Perfect Continuous",
+      "flashcards": [
+        {
+          "front": "Traduce al inglés: \"Vengo coordinando envíos desde 2022.\"",
+          "back": "I’ve been coordinating shipments since 2022."
+        },
+        {
+          "front": "¿Cómo se forma el present perfect continuous?",
+          "back": "have / has + been + verbo con -ING"
+        },
+        {
+          "front": "Completá: She ___ (work) here for two years.",
+          "back": "has been working"
+        },
+        {
+          "front": "Completá: How long ___ you ___ (wait)?",
+          "back": "have · been waiting"
+        },
+        {
+          "front": "Completá: We ___ (have) delays lately.",
+          "back": "’ve been having"
+        },
+        {
+          "front": "Completá con since o for: I’ve been working there ___ four years.",
+          "back": "for"
+        },
+        {
+          "front": "Completá con since o for: I’ve been working there ___ 2022.",
+          "back": "since"
+        },
+        {
+          "front": "¿Qué significa \"lately\"?",
+          "back": "Últimamente"
+        },
+        {
+          "front": "¿Qué significa \"What have you been up to?\"",
+          "back": "¿En qué andás?"
+        },
+        {
+          "front": "Respondé: \"How have you been?\"",
+          "back": "Pretty good, thanks! A bit busy. How about you?"
+        },
+        {
+          "front": "¿PP o PPC? \"I ___ (send) 20 emails this morning.\"",
+          "back": "I’ve sent (cantidad → present perfect)"
+        },
+        {
+          "front": "¿PP o PPC? \"I ___ (send) emails all morning.\"",
+          "back": "I’ve been sending (proceso → continuous)"
+        },
+        {
+          "front": "Corregí: \"I’ve been knowing Mark since 2023.\"",
+          "back": "I’ve known Mark since 2023. (know = estado)"
+        },
+        {
+          "front": "Corregí: \"I am working here since 2022.\"",
+          "back": "I’ve been working here since 2022."
+        },
+        {
+          "front": "Traduce al inglés: \"Los clientes vienen pidiendo reportes semanales.\"",
+          "back": "Clients have been asking for weekly reports."
+        },
+        {
+          "front": "Traduce al inglés: \"En los últimos 3 meses…\"",
+          "back": "Over the last three months, …"
+        },
+        {
+          "front": "Traduce al inglés: \"Gracias por recibirme.\"",
+          "back": "Thank you for having me."
+        },
+        {
+          "front": "¿Cómo se pronuncia \"been\"?",
+          "back": "[bin], corto"
+        }
+      ]
+    },
+    {
+      "class": 17,
+      "title": "Negotiating — First Conditional",
+      "flashcards": [
+        {
+          "front": "Translate: \"Si pagás por adelantado, cargamos tu mercadería primero.\"",
+          "back": "If you pay in advance, we’ll load your cargo first."
+        },
+        {
+          "front": "Corregí: \"If you will sign the contract, we give you a discount.\"",
+          "back": "If you sign the contract, we’ll give you a discount."
+        },
+        {
+          "front": "Completá: \"If the trucks ___ (not arrive), we won’t load the vessel.\"",
+          "back": "don’t arrive"
+        },
+        {
+          "front": "Completá: \"We ___ (not / sign) the contract if the price is too high.\"",
+          "back": "won’t sign"
+        },
+        {
+          "front": "¿Qué significa \"won’t\"?",
+          "back": "will not (no + futuro)"
+        },
+        {
+          "front": "First o second conditional: \"If you delivered by Friday, we would pay.\"",
+          "back": "Second: es hipotético (if + past, would)."
+        },
+        {
+          "front": "First o second conditional: \"If you deliver by Friday, we’ll pay.\"",
+          "back": "First: es real y posible (if + present, will)."
+        },
+        {
+          "front": "Translate: \"Podemos ofrecer un contrato de 6 meses.\"",
+          "back": "We can offer a 6-month contract."
+        },
+        {
+          "front": "Translate: \"¿Y si pagamos el 50% por adelantado?\"",
+          "back": "What if we pay 50% in advance?"
+        },
+        {
+          "front": "Pedido muy amable: \"¿Podrías entregar el 5 de enero?\"",
+          "back": "Would you be able to deliver on January 5th?"
+        },
+        {
+          "front": "¿Qué significa \"That works for us\"?",
+          "back": "Nos sirve."
+        },
+        {
+          "front": "¿Qué significa \"We have a deal\"?",
+          "back": "Trato hecho."
+        },
+        {
+          "front": "Rechazá amable: \"No podemos aceptar un aumento del 15%.\"",
+          "back": "I’m afraid we can’t accept a 15% increase."
+        },
+        {
+          "front": "¿\"I’m afraid…\" significa \"tengo miedo\"?",
+          "back": "No: suaviza un \"no\". = me temo que…"
+        },
+        {
+          "front": "Contraoferta: \"¿Qué tal $11? Podríamos partir la diferencia.\"",
+          "back": "How about $11? We could meet in the middle."
+        },
+        {
+          "front": "Corregí: \"We will make you a discount.\"",
+          "back": "We’ll give you a discount."
+        },
+        {
+          "front": "Corregí: \"The price raised 15%.\"",
+          "back": "The price went up 15%."
+        },
+        {
+          "front": "Identificá el término: pagar antes de recibir el servicio",
+          "back": "in advance"
+        },
+        {
+          "front": "Identificá el término: fecha límite",
+          "back": "a deadline"
+        },
+        {
+          "front": "Cerrá la negociación repitiendo el acuerdo: \"Entonces, para confirmar…\"",
+          "back": "So, just to confirm, …"
+        },
+        {
+          "front": "Los 4 pasos de una negociación",
+          "back": "Open → Needs → Offer → Close"
+        }
+      ]
+    },
+    {
+      "class": 19,
+      "title": "Numbers, Sounds & The Bridge",
+      "flashcards": [
+        {
+          "front": "¿Cómo se dice $11.50?",
+          "back": "eleven fifty · eleven dollars and fifty cents"
+        },
+        {
+          "front": "Translate: \"$11 por tonelada\"",
+          "back": "$11 per ton"
+        },
+        {
+          "front": "¿Cómo se dice 2.5%?",
+          "back": "two point five percent"
+        },
+        {
+          "front": "¿Cómo se dice January 8th?",
+          "back": "January eighth"
+        },
+        {
+          "front": "Completá: \"___ May 24th · ___ 1883 · ___ 9 PM\"",
+          "back": "on · in · at"
+        },
+        {
+          "front": "¿Qué significa \"by Friday\"?",
+          "back": "antes del viernes (como límite)"
+        },
+        {
+          "front": "¿Cómo se dice 1883?",
+          "back": "eighteen eighty-three"
+        },
+        {
+          "front": "Corregí: \"five thousands tons\"",
+          "back": "five thousand tons"
+        },
+        {
+          "front": "¿Cómo se escribe 5.000 en inglés?",
+          "back": "5,000"
+        },
+        {
+          "front": "13 vs. 30: ¿dónde va el acento?",
+          "back": "thirTEEN (al final) · THIRty (al principio)"
+        },
+        {
+          "front": "¿Cuántas sílabas tiene \"crossed\"?",
+          "back": "Una: [krost]"
+        },
+        {
+          "front": "¿Cuándo la -ED suma una sílaba?",
+          "back": "Solo después de t o d: started, needed"
+        },
+        {
+          "front": "¿Qué letras no suenan en \"Wednesday\"?",
+          "back": "la d y la segunda e: [UENZ-dei]"
+        },
+        {
+          "front": "¿Qué es una cue card?",
+          "back": "Una tarjeta ayuda-memoria: 4 cajas, palabras clave y números."
+        },
+        {
+          "front": "Las 4 cajas de una cue card de negociación",
+          "back": "Open · Needs · Offer · Close"
+        },
+        {
+          "front": "Translate: \"un puente · una torre\"",
+          "back": "a bridge · a tower"
+        },
+        {
+          "front": "Pasado de \"build\"",
+          "back": "built"
+        },
+        {
+          "front": "Translate: \"hacerse cargo\"",
+          "back": "to take over (took over)"
+        },
+        {
+          "front": "Translate: \"enfermarse\"",
+          "back": "to get sick (got sick)"
+        },
+        {
+          "front": "¿En qué año abrió el puente de Brooklyn?",
+          "back": "1883 (May 24th, 1883)"
+        },
+        {
+          "front": "¿Qué llevaba Emily cuando cruzó el puente?",
+          "back": "A rooster on her lap, as a symbol of victory."
+        }
+      ]
+    },
+    {
+      "class": 21,
+      "title": "Problems, Apologies & The Hidden Engineer",
+      "flashcards": [
+        {
+          "front": "¿Estás haciendo algo para las fiestas?",
+          "back": "Are you doing anything for the holidays?"
+        },
+        {
+          "front": "Nochebuena · fuegos artificiales",
+          "back": "Christmas Eve · fireworks"
+        },
+        {
+          "front": "Saludo neutro de fin de año (clientes, EE.UU.)",
+          "back": "Happy Holidays!"
+        },
+        {
+          "front": "Me tomo dos semanas en enero",
+          "back": "I'm taking two weeks off in January."
+        },
+        {
+          "front": "Mail: fuera de la oficina del 24/12 al 2/1",
+          "back": "I'll be out of the office from December 24th to January 2nd."
+        },
+        {
+          "front": "Saludo de fin de año por mail",
+          "back": "Wishing you happy holidays and a great 2027!"
+        },
+        {
+          "front": "Estructura del past continuous",
+          "back": "was / were + verb-ING (I was loading · they were waiting)"
+        },
+        {
+          "front": "Translate: A las 7 yo estaba revisando los camiones",
+          "back": "At 7 AM, I was checking the trucks."
+        },
+        {
+          "front": "Mientras cargábamos el barco, empezó a llover",
+          "back": "While we were loading the ship, it started to rain."
+        },
+        {
+          "front": "El barco esperaba en el puerto cuando empezó la huelga",
+          "back": "The ship was waiting at the port when the strike started."
+        },
+        {
+          "front": "¿while o when? + acción larga",
+          "back": "while (+ was/were -ing)"
+        },
+        {
+          "front": "¿Cómo suena la -ED de waited / loaded?",
+          "back": "/ɪd/ — una sílaba más (después de t o d)"
+        },
+        {
+          "front": "¿Cómo suena la -ED de stopped / checked / blocked?",
+          "back": "/t/"
+        },
+        {
+          "front": "¿Cómo suena la -ED de arrived / delayed / called?",
+          "back": "/d/"
+        },
+        {
+          "front": "Escribí en pasado: stop · study · delay · arrive",
+          "back": "stopped · studied · delayed · arrived"
+        },
+        {
+          "front": "\"Llegó 5 días tarde\"",
+          "back": "It arrived 5 days late."
+        },
+        {
+          "front": "\"Faltan 200 toneladas\"",
+          "back": "200 tons are missing."
+        },
+        {
+          "front": "Las 4 partes de una disculpa formal",
+          "back": "Apologize · Explain · Solution · Close"
+        },
+        {
+          "front": "Disculpa formal por la demora",
+          "back": "I apologize for the delay. / I'm very sorry for the delay."
+        },
+        {
+          "front": "Cierre formal de una disculpa",
+          "back": "Please accept our apologies. It won't happen again."
+        },
+        {
+          "front": "Quiero devolver esto",
+          "back": "I'd like to return this."
+        },
+        {
+          "front": "Dejó de funcionar mientras lo usaba",
+          "back": "It stopped working while I was using it."
+        },
+        {
+          "front": "¿Me devuelven la plata? / ¿Lo puedo cambiar?",
+          "back": "Can I get a refund? / Can I exchange it?"
+        },
+        {
+          "front": "\"ticket\" de compra",
+          "back": "a receipt [ri-SIIT]"
+        },
+        {
+          "front": "El cliente se quejó de la demora",
+          "back": "The client complained ABOUT the delay."
+        },
+        {
+          "front": "Estábamos esperando los camiones",
+          "back": "We were waiting FOR the trucks."
+        },
+        {
+          "front": "Llegó a Houston el 18 de noviembre",
+          "back": "It arrived IN Houston ON November 18th."
+        },
+        {
+          "front": "\"cajón gigante bajo el río\" · \"inconsciente\"",
+          "back": "a caisson · unconscious"
+        },
+        {
+          "front": "¿Qué estaba haciendo Washington cuando se enfermó?",
+          "back": "He was working in a caisson, under the river."
+        },
+        {
+          "front": "¿Qué hacía Emily mientras Washington descansaba?",
+          "back": "She was studying math, materials and cables."
+        },
+        {
+          "front": "\"conservó su trabajo\"",
+          "back": "He kept his job. (keep → kept)"
+        }
+      ]
+    },
+    {
+      "class": 23,
+      "title": "Then & Now — The Silent Dojo",
+      "flashcards": [
+        {
+          "front": "Antes trabajaba en una oficina chica",
+          "back": "I used to work in a small office."
+        },
+        {
+          "front": "Antes no hablaba inglés en el trabajo",
+          "back": "I didn't use to speak English at work."
+        },
+        {
+          "front": "¿Antes vivías en otra ciudad?",
+          "back": "Did you use to live in another city?"
+        },
+        {
+          "front": "¿Cómo suena used to?",
+          "back": "[IUS-tu] — una sola palabra, la d no suena"
+        },
+        {
+          "front": "¿used to o past simple? \"Ayer tomé un taxi\"",
+          "back": "Past simple: I took a taxi yesterday."
+        },
+        {
+          "front": "Comparativo: cheap · big · busy",
+          "back": "cheaper · bigger · busier"
+        },
+        {
+          "front": "Comparativo: expensive · reliable",
+          "back": "more expensive · more reliable"
+        },
+        {
+          "front": "Comparativo: good · bad · far",
+          "back": "better · worse · farther"
+        },
+        {
+          "front": "La opción A es más barata que la B",
+          "back": "Option A is cheaper than option B."
+        },
+        {
+          "front": "B es tan rápida como A",
+          "back": "B is as fast as A."
+        },
+        {
+          "front": "C no es tan barata como A",
+          "back": "C isn't as cheap as A."
+        },
+        {
+          "front": "Superlativo: cheap · big · busy",
+          "back": "the cheapest · the biggest · the busiest"
+        },
+        {
+          "front": "Superlativo: expensive · good · bad",
+          "back": "the most expensive · the best · the worst"
+        },
+        {
+          "front": "el puerto más grande de Argentina",
+          "back": "the biggest port IN Argentina"
+        },
+        {
+          "front": "la más barata de las tres",
+          "back": "the cheapest OF the three"
+        },
+        {
+          "front": "¿Cómo suena 'than'?",
+          "back": "[dhen] — débil. ❌ cheaper that"
+        },
+        {
+          "front": "Yo elegiría CargoPampa porque…",
+          "back": "I'd choose CargoPampa because…"
+        },
+        {
+          "front": "periodista · editor/a",
+          "back": "a reporter · an editor"
+        },
+        {
+          "front": "escalera de mano · arreglar",
+          "back": "a ladder · to fix"
+        },
+        {
+          "front": "sospechoso/a · llaves",
+          "back": "a suspect · keys"
+        },
+        {
+          "front": "ser dueño/a de · enfrente",
+          "back": "to own · across the street"
+        },
+        {
+          "front": "trofeo · estante",
+          "back": "a trophy · a shelf"
+        },
+        {
+          "front": "¿Qué solía ser Sato?",
+          "back": "He used to be the best fighter in the country."
+        },
+        {
+          "front": "Email de examen B1: ¿cuántas palabras?",
+          "back": "About 100 words, and answer all the questions."
+        }
+      ]
+    },
+    {
+      "class": 25,
+      "title": "Rules & Review — Exam Ready",
+      "flashcards": [
+        {
+          "front": "Tengo que mandar la factura",
+          "back": "I have to send the invoice."
+        },
+        {
+          "front": "Ella tiene que firmar el contrato",
+          "back": "She has to sign the contract."
+        },
+        {
+          "front": "Es obligatorio usar casco en el puerto",
+          "back": "You must wear a helmet at the port."
+        },
+        {
+          "front": "No hace falta pagar ahora",
+          "back": "You don't have to pay now."
+        },
+        {
+          "front": "Está prohibido sacar fotos de los camiones",
+          "back": "You mustn't take photos of the trucks."
+        },
+        {
+          "front": "¿Tengo que mandar los documentos hoy?",
+          "back": "Do I have to send the documents today?"
+        },
+        {
+          "front": "Tuve que llamar a mi jefa",
+          "back": "I had to call my manager."
+        },
+        {
+          "front": "No tuvimos que esperar",
+          "back": "We didn't have to wait."
+        },
+        {
+          "front": "¿don't have to o mustn't? \"no hace falta\"",
+          "back": "don't have to"
+        },
+        {
+          "front": "¿Cómo suena have to / has to / had to?",
+          "back": "[HAF-tu] · [HAS-tu] · [HAT-tu]"
+        },
+        {
+          "front": "❌ You must to wear…",
+          "back": "✅ You must wear… (sin to)"
+        },
+        {
+          "front": "Tiempo: hábito (todos los lunes cargamos dos barcos)",
+          "back": "Present simple: We load two ships every Monday."
+        },
+        {
+          "front": "Tiempo: ahora (el barco está esperando)",
+          "back": "Present continuous: The ship is waiting."
+        },
+        {
+          "front": "Tiempo: de fondo (estaba revisando cuando llamó)",
+          "back": "Past continuous: I was checking the trucks when he called."
+        },
+        {
+          "front": "Tiempo: plan (el mes que viene voy a visitar Houston)",
+          "back": "Going to: I'm going to visit Houston."
+        },
+        {
+          "front": "Tiempo: promesa (te llamo mañana)",
+          "back": "Will: I'll call you tomorrow."
+        },
+        {
+          "front": "Fórmula para el Speaking del examen",
+          "back": "Answer + Why + Example"
+        },
+        {
+          "front": "Si no entendés la pregunta del examen",
+          "back": "Sorry, could you repeat the question, please?"
+        },
+        {
+          "front": "botas · casco",
+          "back": "boots · a helmet"
+        },
+        {
+          "front": "gritar · con calma",
+          "back": "to shout · calmly"
+        },
+        {
+          "front": "mensaje de voz · deletrear",
+          "back": "a voicemail · to spell"
+        },
+        {
+          "front": "permiso de importación",
+          "back": "an import permit"
+        },
+        {
+          "front": "basura · toallas · mascotas",
+          "back": "the trash · towels · pets"
+        },
+        {
+          "front": "probar / intentar (pasado)",
+          "back": "to try → tried"
+        },
+        {
+          "front": "una reunión familiar",
+          "back": "a family gathering"
+        },
+        {
+          "front": "traer (pasado)",
+          "back": "to bring → brought"
+        },
+        {
+          "front": "un barrio",
+          "back": "a neighborhood [NEI-ber-jud]"
+        }
+      ]
+    }
+  ]
+}

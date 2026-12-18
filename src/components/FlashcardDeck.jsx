@@ -49,6 +49,8 @@ export default function FlashcardDeck({ cards, c, kids = false }) {
 
   const card = cards[order[index]]
   if (!card) return null
+  // El audio lee el lado que se está viendo (frente o dorso).
+  const sideText = flipped ? card.back : card.front
   const navBtn = `flex items-center gap-1 px-4 py-2 border-2 ${s.option} ${s.idle} ${s.text} font-medium hover:opacity-80 transition-colors`
 
   return (
@@ -68,11 +70,11 @@ export default function FlashcardDeck({ cards, c, kids = false }) {
           <span className={`${s.title} text-2xl sm:text-3xl`}>{flipped ? card.back : card.front}</span>
           <span className={`${s.small} opacity-70`}>{flipped ? 'Dorso' : 'Frente'}</span>
         </button>
-        {canSpeak() && !flipped && card.front && (
+        {canSpeak() && sideText && (
           <button
             type="button"
-            onClick={() => speak(card.front)}
-            aria-label={`Escuchar “${card.front}”`}
+            onClick={() => speak(sideText)}
+            aria-label={`Escuchar “${sideText}”`}
             title="Escuchar"
             className={`absolute top-3 right-3 rounded-full p-2 ${s.soft} ${s.muted} hover:opacity-80`}
           >
