@@ -20,11 +20,11 @@ import CollapsibleExercise from './CollapsibleExercise.jsx'
 const hasText = (v) => typeof v === 'string' && v.trim() !== ''
 
 // Pie de cada Reading/Writing: nombre + guardar, y después "Seguir editando".
-function ItemSave({ s, c, kids, studentName, setStudentName, hasAnswer, saving, saved, onSave, onEdit, emptyHint, doneHint }) {
+function ItemSave({ s, c, kids, studentName, setStudentName, hasAnswer, saving, saved, onSave, onEdit, emptyHint, doneHint, exam = false }) {
   if (saved) {
     return (
       <div className={`mt-8 ${s.resultBox} p-6 text-center`}>
-        <p className={s.resultTitle.replace('text-2xl', 'text-xl')}>¡Guardado! Tu profe ya lo puede ver.</p>
+        <p className={s.resultTitle.replace('text-2xl', 'text-xl')}>{exam ? '¡Enviado! Tu profe lo va a corregir.' : '¡Guardado! Tu profe ya lo puede ver.'}</p>
         {doneHint && <p className={`${s.muted} text-sm mt-2`}>{doneHint}</p>}
         <button onClick={onEdit} className={`mt-4 ${s.link}`}>
           Seguir editando
@@ -40,7 +40,7 @@ function ItemSave({ s, c, kids, studentName, setStudentName, hasAnswer, saving, 
         disabled={!hasAnswer || saving || !studentName.trim()}
         className={`w-full py-3 ${s.primary} transition-colors disabled:opacity-40 disabled:cursor-not-allowed`}
       >
-        {saving ? 'Guardando…' : 'Guardar mis respuestas'}
+        {saving ? (exam ? 'Enviando…' : 'Guardando…') : exam ? 'Enviar mis respuestas' : 'Guardar mis respuestas'}
       </button>
       <p className={`${s.muted} text-xs mt-2`}>
         {!hasAnswer ? emptyHint : !studentName.trim() ? 'Escribí tu nombre para poder guardar.' : 'Tu profe va a ver lo que guardes.'}
@@ -195,6 +195,8 @@ export default function ReadingWritingExercises({ items, c, kids = false, submis
       {items.map((item) => {
         const isSaved = Boolean(saved[item.id])
         const hasOpen = item.type === 'reading' && (item.questions || []).some((q) => !isAutoGraded(q))
+        // Modo examen: no se muestra cuáles respondió bien.
+        const exam = item.exam === true
         const footer = (
           <ItemSave
             s={s}
@@ -207,9 +209,12 @@ export default function ReadingWritingExercises({ items, c, kids = false, submis
             saved={isSaved}
             onSave={() => handleSave(item)}
             onEdit={() => setSaved((m) => ({ ...m, [item.id]: false }))}
+            exam={exam}
             emptyHint={item.type === 'reading' ? 'Respondé al menos una pregunta para poder guardar.' : 'Escribí tu texto para poder guardar.'}
             doneHint={
-              item.type === 'reading'
+              exam
+                ? 'Si querés cambiar algo, tocá “Seguir editando” y volvé a enviar.'
+                : item.type === 'reading'
                 ? hasOpen
                   ? 'Las de opción múltiple ya están corregidas arriba; las respuestas escritas las revisa tu profe.'
                   : 'Arriba podés ver cuáles respondiste bien.'
@@ -224,7 +229,7 @@ export default function ReadingWritingExercises({ items, c, kids = false, submis
             s={s}
             answers={readingAnswers[item.id] || {}}
             disabled={isSaved}
-            showResults={isSaved}
+            showResults={isSaved && !exam}
             defaultOpen={single}
             footer={footer}
             onChange={(qId, value) => setReadingAnswers((a) => ({ ...a, [item.id]: { ...a[item.id], [qId]: value } }))}

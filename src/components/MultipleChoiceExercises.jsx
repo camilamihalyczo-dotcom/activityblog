@@ -27,7 +27,9 @@ const validQuestions = (questions) =>
     q && (isOpen(q) ? hasText(q.q) : (q.options || []).some((o) => String(o || '').trim()))
   )
 
-function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested }) {
+// `exam`: modo examen — después de enviar no se marca cuál era la correcta.
+function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested, exam = false }) {
+  const reveal = submitted && !exam
   return (
     <div className={`flex flex-col ${nested ? 'gap-6' : 'gap-5'}`}>
       {questions.map((q, qi) => (
@@ -61,8 +63,8 @@ function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested
             {(q.options || []).map((opt, oi) => {
               if (!String(opt || '').trim()) return null
               const chosen = answers[q.id] === oi
-              const correct = submitted && oi === q.answer
-              const wrong = submitted && chosen && oi !== q.answer
+              const correct = reveal && oi === q.answer
+              const wrong = reveal && chosen && oi !== q.answer
               return (
                 <button
                   key={oi}
@@ -71,7 +73,7 @@ function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested
                   aria-pressed={chosen}
                   aria-label={`Opción ${oi + 1}: ${opt}`}
                   className={`relative aspect-square flex items-center justify-center border-2 ${s.option} text-5xl sm:text-6xl leading-none transition-transform
-                    ${correct ? s.ok : wrong ? s.bad : chosen && !submitted ? `${s.chosen} scale-105` : s.idle}
+                    ${correct ? s.ok : wrong ? s.bad : chosen && (!submitted || exam) ? `${s.chosen} scale-105` : s.idle}
                   `}
                 >
                   <span aria-hidden="true">{opt}</span>
@@ -86,8 +88,8 @@ function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested
             {(q.options || []).map((opt, oi) => {
               if (!String(opt || '').trim()) return null
               const chosen = answers[q.id] === oi
-              const correct = submitted && oi === q.answer
-              const wrong = submitted && chosen && oi !== q.answer
+              const correct = reveal && oi === q.answer
+              const wrong = reveal && chosen && oi !== q.answer
               return (
                 <button
                   key={oi}
@@ -95,7 +97,7 @@ function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested
                   onClick={() => onAnswer(q.id, oi)}
                   aria-pressed={chosen}
                   className={`text-left px-4 py-3 border-2 ${s.option} text-sm transition-colors flex items-center justify-between gap-2
-                    ${correct ? s.ok : wrong ? s.bad : chosen && !submitted ? s.chosen : s.idle}
+                    ${correct ? s.ok : wrong ? s.bad : chosen && (!submitted || exam) ? s.chosen : s.idle}
                   `}
                 >
                   <span>{opt}</span>
@@ -113,7 +115,7 @@ function QuestionList({ questions, answers, onAnswer, submitted, s, kids, nested
 }
 
 // Estado + corrección + guardado comunes a los dos tipos.
-function useMultipleChoice({ questions, submission, contentType, label }) {
+function useMultipleChoice({ questions, submission, contentType, label, exam = false }) {
   const [answers, setAnswers] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [studentName, setStudentName] = useStudentName()
@@ -155,8 +157,9 @@ function useMultipleChoice({ questions, submission, contentType, label }) {
     setStudentName,
     disabled: !allAnswered || !studentName.trim(),
     hint: !allAnswered
-      ? `Respondé todas las preguntas para poder corregir (${answered} de ${questions.length}).`
-      : 'Escribí tu nombre para poder corregir.',
+      ? `Respondé todas las preguntas para poder ${exam ? 'enviar' : 'corregir'} (${answered} de ${questions.length}).`
+      : `Escribí tu nombre para poder ${exam ? 'enviar' : 'corregir'}.`,
+    exam,
     onSubmit: submit,
     submitted,
     score,
@@ -178,12 +181,13 @@ function useMultipleChoice({ questions, submission, contentType, label }) {
 export function QuizExercise({ quiz, c, kids = false, submission }) {
   const s = getSkin(c, kids)
   const questions = validQuestions(quiz.questions)
-  const mc = useMultipleChoice({ questions, submission, contentType: 'quiz', label: withCode(quiz.code, quiz.title) })
+  const exam = quiz.exam === true
+  const mc = useMultipleChoice({ questions, submission, contentType: 'quiz', label: withCode(quiz.code, quiz.title), exam })
   if (questions.length === 0) return null
 
   return (
     <CollapsibleExercise title={quiz.title || 'Cuestionario'} label="Cuestionario" code={quiz.code} className={`${s.card} p-6 sm:p-8 mb-8 ${s.outer}`}>
-      <QuestionList questions={questions} answers={mc.answers} onAnswer={mc.onAnswer} submitted={mc.submitted} s={s} kids={kids} nested />
+      <QuestionList questions={questions} answers={mc.answers} onAnswer={mc.onAnswer} submitted={mc.submitted} s={s} kids={kids} nested exam={exam} />
       <ExerciseSubmit s={s} c={c} kids={kids} {...mc.footerProps} />
     </CollapsibleExercise>
   )
@@ -195,7 +199,8 @@ export function ListeningExercise({ item, c, kids = false, submission }) {
   const s = getSkin(c, kids)
   const [showTranscript, setShowTranscript] = useState(false)
   const questions = validQuestions(item.questions)
-  const mc = useMultipleChoice({ questions, submission, contentType: 'listening', label: withCode(item.code, item.title) })
+  const exam = item.exam === true
+  const mc = useMultipleChoice({ questions, submission, contentType: 'listening', label: withCode(item.code, item.title), exam })
   const videoId = parseYouTubeId(item.youtubeId)
   const transcript = String(item.transcript || '').trim()
   const audioUrl = String(item.audioUrl || '').trim()
@@ -272,7 +277,8 @@ export function ListeningExercise({ item, c, kids = false, submission }) {
       )}
       {audioError && <p className="text-stamp text-sm mb-4">{audioError}</p>}
 
-      {transcript && (
+      {/* En modo examen no se muestra la transcripción. */}
+      {transcript && !exam && (
         <>
           <button
             onClick={() => setShowTranscript((v) => !v)}
@@ -289,7 +295,7 @@ export function ListeningExercise({ item, c, kids = false, submission }) {
 
       {questions.length > 0 && (
         <>
-          <QuestionList questions={questions} answers={mc.answers} onAnswer={mc.onAnswer} submitted={mc.submitted} s={s} kids={kids} />
+          <QuestionList questions={questions} answers={mc.answers} onAnswer={mc.onAnswer} submitted={mc.submitted} s={s} kids={kids} exam={exam} />
           <ExerciseSubmit s={s} c={c} kids={kids} {...mc.footerProps} />
         </>
       )}

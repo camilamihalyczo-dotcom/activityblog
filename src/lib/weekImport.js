@@ -32,6 +32,11 @@
 //     "classes": [ { "class": 11, "title": "...", "flashcards": [...] }, { "class": 13, ... } ] }
 // Solo con "temario" (Adultos) o "group" (Kids), porque se suma por clase.
 //
+// MODO EXAMEN: "exam": true marca todos los ejercicios del archivo. En la
+// plataforma no se muestra si acertó ni la transcripción del listening:
+// lx alumnx responde y envía, y la profe corrige en "Respuestas de los alumnos".
+// Funciona en quiz, listening y readingWriting.
+//
 // English Kids Club: mismo formato, pero en vez de course/level/week va
 //   "group": "aventureros"   ← slug del grupo
 //   "unit": 4                ← número de unidad (también vale "class")
@@ -370,7 +375,10 @@ export function buildWeekPlan(data, { tracks = [], groups = [] } = {}) {
   if (!title) errors.push(`Falta "title" (el nombre de la ${kids ? 'unidad' : 'semana'}).`)
   const unitWord = kids ? 'Unidad' : 'Clase'
 
-  const known = new Set(['course', 'level', 'week', 'temario', 'group', 'class', 'unit', 'title', 'description', 'topic', 'glossary', ...WEEK_ACTIVITIES.map((a) => a.key)])
+  const known = new Set(['course', 'level', 'week', 'temario', 'group', 'class', 'unit', 'title', 'description', 'topic', 'glossary', 'exam', ...WEEK_ACTIVITIES.map((a) => a.key)])
+  const exam = data.exam === true
+  if (data.exam != null && typeof data.exam !== 'boolean') errors.push('"exam" tiene que ser true o false.')
+  const EXAM_READY = ['quiz', 'listening', 'readingWriting']
   for (const key of Object.keys(data)) if (!known.has(key)) warnings.push(`Se ignora "${key}": no es un bloque conocido.`)
 
   const activities = []
@@ -384,7 +392,13 @@ export function buildWeekPlan(data, { tracks = [], groups = [] } = {}) {
     n += 1
     // Código visible: "Clase 1 · Ej. 3" (con letra si la actividad trae varias tarjetas).
     const multi = items.length > 1
-    items = items.map((it, i) => ({ ...it, code: `${unitWord} ${classNum} · Ej. ${n}${multi ? String.fromCharCode(97 + i) : ''}` }))
+    items = items.map((it, i) => ({
+      ...it,
+      code: `${unitWord} ${classNum} · Ej. ${n}${multi ? String.fromCharCode(97 + i) : ''}`,
+      ...(exam ? { exam: true } : {}),
+    }))
+    if (exam && !EXAM_READY.includes(def.key))
+      warnings.push(`${def.label}: el modo examen no aplica a este tipo (va a mostrar las correcciones). Funciona en cuestionario, listening y reading/writing.`)
     if (def.key === 'flashcards') {
       // Flashcards se guarda como lista plana de tarjetas (todas con el código).
       const code = items[0].code
@@ -420,6 +434,7 @@ export function buildWeekPlan(data, { tracks = [], groups = [] } = {}) {
       activities,
       glossary,
       topicsToEnable,
+      exam,
     },
   }
 }

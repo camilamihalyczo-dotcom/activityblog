@@ -243,6 +243,11 @@ export default function AdminImportWeekPage() {
                 : plan.temarioName}
           </h2>
           {plan.description && <p className="text-ink/80 mt-1">{plan.description}</p>}
+          {plan.exam && (
+            <p className="mt-2 inline-block rounded-full border-2 border-stamp/40 bg-stamp/5 px-3 py-1 text-xs font-semibold text-stamp" data-testid="exam-badge">
+              Modo examen · no muestra correcciones ni transcripción; vos corregís en Respuestas de los alumnos
+            </p>
+          )}
           <p className="text-ink/70 text-sm mt-1">
             {kids ? (
               <>English Kids Club · Grupo {plan.groupName} · se suma a las actividades del grupo</>
